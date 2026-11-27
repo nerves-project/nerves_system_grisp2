@@ -60,6 +60,20 @@ If you need custom modifications to this system for your device, clone this
 repository and update as described in [Making custom
 systems](https://nerves.hexdocs.pm/systems.html#customizing-your-own-nerves-system)
 
+### Igniter
+
+If your project uses [Igniter](https://igniter.hexdocs.pm), this system can be
+added to an existing Nerves project by running:
+
+```sh
+mix igniter.install nerves_system_grisp2
+```
+
+This adds `nerves_system_grisp2` to the `mix.exs` dependencies for the `grisp2`
+target and adds `:grisp2` to `@all_targets` if the project has it. Existing
+targets are kept. The installer doesn't have any options. It requires Nerves 2.0
+or later.
+
 ## Boot notes
 
 This system isn't ready for general use. If you know how to build a Nerves

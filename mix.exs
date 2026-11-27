@@ -29,8 +29,15 @@ defmodule NervesSystemGrisp2.MixProject do
   end
 
   defp bootstrap(args) do
-    set_target()
-    Application.start(:nerves_bootstrap)
+    # The Nerves integration with Mix is left off for `mix test`. The tests are
+    # for the Igniter installer and don't need this system to be built.
+    if Mix.env() == :test do
+      System.put_env("NERVES_ENV_DISABLED", "1")
+    else
+      set_target()
+      Application.start(:nerves_bootstrap)
+    end
+
     Mix.Task.run("loadconfig", args)
   end
 
@@ -70,6 +77,7 @@ defmodule NervesSystemGrisp2.MixProject do
       {:nerves_system_br, "1.34.4", runtime: false},
       {:nerves_toolchain_armv7_nerves_linux_gnueabihf, "~> 13.2.0", runtime: false},
       {:nerves_system_linter, "~> 0.4", only: [:dev, :test], runtime: false},
+      {:igniter, "~> 0.6", optional: true, runtime: false},
       {:ex_doc, "~> 0.22", only: :docs, runtime: false}
     ]
   end
@@ -112,6 +120,7 @@ defmodule NervesSystemGrisp2.MixProject do
       "CHANGELOG.md",
       "fwup-revert.conf",
       "fwup.conf",
+      "lib",
       "LICENSES/*",
       "mix.exs",
       "nerves_defconfig",
